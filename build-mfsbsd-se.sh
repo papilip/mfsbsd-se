@@ -7,7 +7,7 @@
 # n'en publie pas (aucune image 15.1 au 14 octobre 2026) ou plus (FreeBSD 16).
 #
 # Lancé par le flux GitHub Actions du dépôt papilip/mfsbsd-se, dans une
-# machine virtuelle FreeBSD de la version visée (voir README.adoc). À la
+# machine virtuelle FreeBSD de la même majeure (voir README.adoc). À la
 # main : en root sur une machine FreeBSD de la même majeure que l'image (le
 # builder pkg.quimeo.net pour la branche 15) :
 #

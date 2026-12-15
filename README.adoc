@@ -18,17 +18,25 @@ hébergeur.
 
 == Construire et publier
 
-Onglet *Actions* → *Image mfsBSD SE* → *Run workflow*, version `15.1`, ou :
+Rien à faire en général : chaque jour, le flux
+(`.github/workflows/build.yml`) construit et publie l'image de toute
+release FreeBSD annoncée qui n'en a pas encore. Pour ne pas attendre, ou
+pour une version précise, onglet *Actions* → *Image mfsBSD SE* →
+*Run workflow*, ou :
 
 [source,sh]
 ----
 gh workflow run build.yml --repo papilip/mfsbsd-se -f version=15.1
 ----
 
-Le flux (`.github/workflows/build.yml`) :
+Le flux :
 
-. démarre une machine virtuelle FreeBSD de la version demandée
-  (https://github.com/vmactions/freebsd-vm[vmactions/freebsd-vm]) ;
+. cherche les versions à construire (`versions-a-construire.sh`) : releases
+  maintenues selon https://www.freebsd.org/security/[la page sécurité de
+  FreeBSD], à partir de la 15.1, sans release dans ce dépôt ;
+. démarre une machine virtuelle FreeBSD
+  (https://github.com/vmactions/freebsd-vm[vmactions/freebsd-vm]) de la
+  même version, ou à défaut de la plus récente de la même majeure ;
 . y lance `build-mfsbsd-se.sh` : sources de mfsBSD au commit de sa
   dernière publication, `base.txz` et `kernel.txz` de la release depuis
   `download.freebsd.org` (https), vérifiés par le `MANIFEST` de la release,
@@ -44,6 +52,11 @@ d'abord. Les actions sont épinglées par commit.
 
 Une image par release, publiée une seule fois (`mfsbsd-se-<version>`).
 
+Une *mineure* (15.3…) est construite sans intervention. Une *majeure*
+(16.0…) demande d'abord les deux contrôles ci-dessous : tant que l'action
+épinglée ne propose aucune machine virtuelle de cette majeure, le flux
+échoue chaque jour et le dit.
+
 . *Sources de mfsBSD.* `build-mfsbsd-se.sh` épingle un commit de mfsBSD
   (`MFSBSD_REF`, aujourd'hui celui de sa publication du 20 janvier 2026).
   Pour une nouvelle majeure, regarder si le projet a corrigé sa
@@ -51,11 +64,12 @@ Une image par release, publiée une seule fois (`mfsbsd-se-<version>`).
   commits]) ; si oui, relever `MFSBSD_REF` sur le commit voulu, commiter
   et pousser *avant* de lancer le flux. Pour une mineure, le commit épinglé
   suffit en général.
-. *Machine virtuelle.* Vérifier que
-  https://github.com/vmactions/freebsd-vm#readme[vmactions/freebsd-vm]
-  propose la release. Sinon, construire à la main (ci-dessous) sur une
-  machine FreeBSD de la même majeure, puis publier à la main la release
-  `mfsbsd-se-<version>` avec l'image et son `.sha256`.
+. *Machine virtuelle.* Relever le commit épinglé de
+  https://github.com/vmactions/freebsd-vm#readme[vmactions/freebsd-vm] dans
+  `build.yml` sur une version qui propose la majeure. Si aucune ne la
+  propose, construire à la main (ci-dessous) sur une machine FreeBSD de la
+  même majeure, puis publier à la main la release `mfsbsd-se-<version>`
+  avec l'image et son `.sha256`.
 . *Construction et publication* :
 +
 [source,sh]
