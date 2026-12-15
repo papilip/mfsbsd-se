@@ -133,7 +133,6 @@ jobs:
         run: |
           iso="mfsbsd-se-$VERSION-RELEASE-amd64.iso"
           sum=$(cut -d' ' -f1 "out/$iso.sha256")
-          url="https://github.com/$GITHUB_REPOSITORY/releases/download/mfsbsd-se-$VERSION/$iso"
           {
             echo "Image mfsBSD SE $VERSION-RELEASE (amd64), construite par le flux de ce dépôt."
             echo
@@ -142,9 +141,8 @@ jobs:
             echo "Configuration beryl (\`_defaults.yml\` de la société) :"
             echo
             echo '```yaml'
-            echo "mfsbsd_url: $url"
-            echo "mfsbsd_version: \"$VERSION\""
-            echo "mfsbsd_sha256: $sum"
+            echo "mfsbsd_repo: $GITHUB_REPOSITORY"
+            echo "mfsbsd_version: \"${VERSION%%.*}\""
             echo '```'
             echo
             echo "Journal de construction : \`build.log\`."

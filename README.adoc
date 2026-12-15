@@ -96,8 +96,8 @@ curl -fLO $B/mfsbsd-se-16.0-RELEASE-amd64.iso -fLO $B/mfsbsd-se-16.0-RELEASE-amd
 shasum -a 256 -c mfsbsd-se-16.0-RELEASE-amd64.iso.sha256
 bsdtar tf mfsbsd-se-16.0-RELEASE-amd64.iso | grep -E 'base.txz|kernel.txz|mfsroot'
 ----
-. *Utilisation.* Les notes de la release donnent les trois lignes de
-  configuration beryl (`mfsbsd_url`, `mfsbsd_version`, `mfsbsd_sha256`).
+. *Utilisation.* beryl prend l'image dès sa publication, selon sa clé
+  `mfsbsd_version` (voir plus bas).
   Côté beryl, la marche à suivre complète (quand une nouvelle image est
   nécessaire, déclaration dans chaque société, validation) est dans
   `docs/mfsbsd-maison.adoc` de
@@ -117,14 +117,13 @@ Variables : `MFSBSD_REF` (commit de mfsBSD), `FREEBSD_MIRROR`, `WORKDIR`.
 
 == Utiliser l'image avec beryl
 
-Dans le `_defaults.yml` de la société (configuration beryl), d'après les
-notes de la release :
+Dans le `_defaults.yml` de la société (configuration beryl) ; `"15"`
+prend la dernière 15.x publiée, `"15.1"` celle-là seulement :
 
 [source,yaml]
 ----
-mfsbsd_url: https://github.com/papilip/mfsbsd-se/releases/download/mfsbsd-se-15.1/mfsbsd-se-15.1-RELEASE-amd64.iso
-mfsbsd_version: "15.1"
-mfsbsd_sha256: <empreinte de la release>
+mfsbsd_repo: papilip/mfsbsd-se
+mfsbsd_version: "15"
 ----
 
 beryl vérifie l'empreinte dans le système de secours avant de démarrer
